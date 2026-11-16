@@ -1,7 +1,0 @@
-indicador;ano;municipios;vizinhanca;i_moran;p_valor;permutacoes
-% feminino · ingressantes;2012;73;5 vizinhos mais próximos;-0,032;0,601;999
-% feminino · ingressantes;2022;61;5 vizinhos mais próximos;-0,017;0,457;999
-% PPI · ingressantes;2012;60;5 vizinhos mais próximos;0,144;0,017;999
-% PPI · ingressantes;2022;55;5 vizinhos mais próximos;0,083;0,103;999
-% PPI · matriculados;2012;68;5 vizinhos mais próximos;0,139;0,013;999
-% PPI · matriculados;2022;63;5 vizinhos mais próximos;0,081;0,091;999

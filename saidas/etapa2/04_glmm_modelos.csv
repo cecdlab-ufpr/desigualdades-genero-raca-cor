@@ -1,0 +1,7 @@
+desfecho;modelo_final;n_obs;formula
+fem_ing;Binomial (OR);23228;cbind(ing_fem, ing_tot - ing_fem) ~ ano_c * area + ano_c * mesorregiao + (1 | municipio/cod_curso)
+fem_mat;Binomial (OR);25920;cbind(mat_fem, mat_tot - mat_fem) ~ ano_c * area + ano_c * mesorregiao + (1 | municipio/cod_curso)
+fem_conc;Binomial (OR);21303;cbind(conc_fem, conc_tot - conc_fem) ~ ano_c * area + ano_c * mesorregiao + (1 | municipio/cod_curso)
+ppi_ing;NB;22456;ing_ppi ~ ano_c * area + ano_c * mesorregiao + offset(log(ing_decl)) + (1 | municipio/cod_curso)
+ppi_mat;NB;25213;mat_ppi ~ ano_c * area + ano_c * mesorregiao + offset(log(mat_decl)) + (1 | municipio/cod_curso)
+ppi_conc;NB;19466;conc_ppi ~ ano_c * area + ano_c * mesorregiao + offset(log(conc_decl)) + (1 | municipio/cod_curso)

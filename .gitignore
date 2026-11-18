@@ -1,4 +1,34 @@
-.Rproj.user
+# Node
+node_modules/
+package-lock.json
+
+# R
 .Rhistory
 .RData
-.Ruserdata
+.Rproj.user/
+
+# DuckDB (banco temporário da importação)
+*.duckdb
+*.duckdb.wal
+
+# LaTeX (arquivos auxiliares)
+relatorio/*.aux
+relatorio/*.log
+relatorio/*.toc
+relatorio/*.lof
+relatorio/*.lot
+relatorio/*.loq
+relatorio/*.idx
+relatorio/*.bbl
+relatorio/*.blg
+relatorio/*.out
+relatorio/main.pdf
+
+# Apresentações geradas localmente (as versões finais ficam em entregas/)
+apresentacao/*.pptx
+apresentacao/*.pdf
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

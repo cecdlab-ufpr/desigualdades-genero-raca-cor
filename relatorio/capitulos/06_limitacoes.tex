@@ -1,0 +1,17 @@
+\chapter{Limitações da análise}
+\label{cap:limitacoes}
+
+As limitações abaixo condicionam a leitura dos resultados e foram tratadas, quando possível, nas próprias análises.
+
+\begin{alineas}
+  \item \textbf{Falácia ecológica.} Os dados são agregados por curso e por município; as conclusões valem para cursos e municípios, e não para indivíduos \cite{robinson1950}.
+  \item \textbf{Cobertura.} A base cobre apenas a oferta presencial. A queda de ingressantes pode refletir migração para a educação a distância, que não está nos dados.
+  \item \textbf{Registro de cor/raça.} A categoria ``não declarada ou sem informação'' mistura recusa do aluno e ausência de registro pela instituição, e seu peso variou de 62,4\% a 11,5\% e 21,6\%. O PPI é medido entre declarados e a sensibilidade foi testada, mas a mudança do registro ainda pode afetar a tendência.
+  \item \textbf{Ausência do cruzamento observado.} A base não traz gênero por raça/cor; as tabelas correspondentes são estimativas sob independência dentro do curso.
+  \item \textbf{Pequenas frequências.} Os indígenas (95 a 293 ingressantes por ano) e os municípios pequenos geram proporções instáveis. Por isso os indígenas entram apenas no agregado PPI, e os mapas e testes espaciais exigem 30 ou mais estudantes no denominador.
+  \item \textbf{Série curta.} Com 11 pontos, o \emph{Joinpoint} admite no máximo um ponto de inflexão, e o seu valor de $p$ é aproximado. A série interrompida agregada tem pouco poder, e a pandemia foi a única intervenção testada. A Lei de Cotas não pôde ser testada, pois foi sancionada no primeiro ano da série.
+  \item \textbf{Modelos.} O diagnóstico de resíduos rejeita o ajuste perfeito em vários modelos, o que é esperado com 20 a 26 mil linhas. O modelo de PPI usa contagem com \emph{offset} dos declarados, e o de gênero usa a distribuição binomial; as razões de taxas e de chances não são diretamente comparáveis. O modelo zero-inflado e a estrutura AR(1) por curso foram dispensados por custo computacional e ganho mínimo.
+  \item \textbf{Comparabilidade temporal da classificação.} A classificação de áreas pode mudar entre edições do Censo; a área ``Programas básicos'' só existe em 2022 e ficou fora dos modelos.
+  \item \textbf{Referência populacional.} A razão de representação usa a população de 2022 para todos os anos, o local do curso e não a residência do aluno, e a população total e não a população em idade de cursar o ensino superior.
+  \item \textbf{Descrição, associação e causa.} Cotas, pandemia e educação a distância são hipóteses compatíveis com os resultados, e não efeitos estimados.
+\end{alineas}

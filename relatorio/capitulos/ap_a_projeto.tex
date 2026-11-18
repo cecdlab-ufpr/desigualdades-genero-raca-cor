@@ -1,0 +1,30 @@
+\chapter{Ordem de execução e objetos do banco}
+\label{ap:projeto}
+
+\begin{quadro}[htb]
+\caption{Ordem de execução dos \emph{scripts}}\label{qua:ordem}
+\begin{center}\footnotesize
+\adjustbox{max width=\textwidth}{\begin{tabular}{L{0.9cm}L{5.4cm}L{1.9cm}L{5.6cm}}
+\toprule
+\textbf{Passo} & \textbf{Arquivo} & \textbf{Onde roda} & \textbf{O que faz} \\
+\midrule
+1 & \texttt{sql/00\_\allowbreak{}importacao\_\allowbreak{}duckdb.sql} & DuckDB & Importa a planilha para \texttt{public.censo\_\allowbreak{}pr\_\allowbreak{}2012\_\allowbreak{}2022} (26.968 linhas) \\
+2 & \texttt{sql/00b}, \texttt{00c} & DBeaver & Ajustes ao dicionário e comentários nas colunas \\
+3 & \texttt{sql/01\_\allowbreak{}item1\_\allowbreak{}frequencias.sql} & DBeaver & Frequências por gênero e raça/cor (schema \texttt{item1}) \\
+4 & \texttt{sql/02a}, \texttt{02b} & DBeaver & Referência do IBGE, chave territorial e bases municipais (\texttt{item2}) \\
+5 & \texttt{R/item2\_\allowbreak{}base\_\allowbreak{}espacial.R} & RStudio & Junção com a malha, validação e base espacial \\
+6 & \texttt{sql/03\_\allowbreak{}relatorio\_\allowbreak{}analises.sql} & DBeaver & Análises descritivas (schema \texttt{relatorio}) \\
+7 & \texttt{R/relatorio\_\allowbreak{}figuras\_\allowbreak{}espacial.R} & RStudio & Figuras, mapas, Moran e LISA da descrição \\
+8 & \texttt{sql/04a}, \texttt{04b}, \texttt{04c} & DBeaver & Censo 2022; painéis curso--ano e município--ano (schema \texttt{etapa2}) \\
+9 & \texttt{R/etapa2\_\allowbreak{}01} a \texttt{etapa2\_\allowbreak{}03} & RStudio & Descrição por 1.000, \emph{Joinpoint}, ITS, GLMM, desigualdade e espaço \\
+10 & \texttt{R/etapa2\_\allowbreak{}05}, \texttt{etapa2\_\allowbreak{}04} & RStudio & Diagnóstico dos resíduos e números da apresentação \\
+11 & \texttt{R/final\_\allowbreak{}01}, \texttt{final\_\allowbreak{}02}, \texttt{final\_\allowbreak{}03} & RStudio & Mapa simplificado, tabelas e figuras deste relatório \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\fonte{Elaboração própria.}
+\end{quadro}
+
+\section*{Objetos do banco}
+
+O banco \texttt{inep} (PostgreSQL 18) organiza os resultados em schemas: \texttt{public} (tabela base e comentários das colunas), \texttt{item1} (frequências por gênero e raça/cor), \texttt{item2} (referência municipal, validação da chave e bases \texttt{mun\_\allowbreak{}ano}, \texttt{mun\_\allowbreak{}painel} e \texttt{mun\_\allowbreak{}2012\_\allowbreak{}2022}), \texttt{relatorio} (análises descritivas, Moran e LISA da primeira parte) e \texttt{etapa2} (Censo 2022, painéis, séries e resultados \texttt{res\_\allowbreak{}*} dos scripts em R). Os resultados de cada script de R voltam ao banco como tabelas \texttt{etapa2.res\_\allowbreak{}*}, para consulta no DBeaver.
